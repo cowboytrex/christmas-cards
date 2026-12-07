@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Christmas card</title><link rel="stylesheet" href="card.css"><main id="status">Opening your Christmas card…</main><script>
+ const bytes = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
+ async function openCard() {
+   const key = await crypto.subtle.importKey("raw", bytes(location.hash.slice(1)), "AES-GCM", false, ["decrypt"]);
+   const html = await crypto.subtle.decrypt({name:"AES-GCM", iv:bytes("1G/kULDYqBu90ZJa")}, key, bytes("iMiXedn6HxdGTRWswCf3a76B04Sp1jrZwnWVL/xaeT1i4RQbtY1Ua7EznObGXwhv2RRuA+Y3e7nC1caN+7LSJF+Y6qpMQzTuSbdfrAPOqWG8Jdn58FFhcBqZozUqZlw/goBtm6peyEStocjqAgHnQyJoLEC8giSLWICWW9jmo2lP7VCBBIfZyHro1fK6PfuG/u6PebUYhNlypMdcn7MwE963DwZ1CNO+AWjJwRrSm1KJeyuoUc9mhDpxwho6gABJuedj5+NL8tUwA8Ix5axcLafxTiufsyMdQclPs3ypKZ+BUMtHwKbvO3W7V4c+1M6JmtQ3yKoGtIPEsLN7c85sTk8eevyZbSRYSyIDNKiPvOd4WMdRCoXh9o5fG/k7H38CSk+qXNtxK5Y8lLR+83cy+z2iNQSKL0jFYthaOBwxT9paijiNEuBcRyWKBci26KdPQ+1cLJjSSXKr6HbVnqZ+DahQfqnvwFzkjMbIAFnTnMHboUuHf9OZlh/Z5QWaN6H6sTGXeRqe/Y2lle9QFfyGcr5G5/O1MODCAXiLKMowxd+gzUkZ4DxJAXoed4LdwcqCIg4BkfbpwaAcHee19OPQdfbdFoAuluqSnffXJSs4xsc9d5Lm2I3eApTM03jvVN+XofPbbYZvfS1ojGaUUcCAD0nOU5sMLqUstf70iydWCPw894zIWI3QJce/P1cLciZOOaQpqPmThLFadi30JJKFg1ZQ0gYgGhXaRUNZh0UxJeDZjWjLAeRP0mDDs+SOTnhmK7dQrdJQuNwDjL2JPVRavaFk4XvRlcl3Usbhco47+OYZiaF4ph8E20oHcBU499yehRB8bgqMKvCC4+uOFmmpGYXHCAnGcVgFsvwaj3Wd37CfO1A3HHnScFqmCpO4dfVqg593OZStDMOOy4wQND+JnhL6kTwhL60hQYX0TuuDr7ZI+FQ+yzgxm2Q6qRS/RO/iwtUvGWFbq9jtvM4TjGx2I8dGPnw62LjTK2LS7k1kXUxwFb8PdRo+iX39YPPwyPQwgTuiMG7clw=="));
+   document.open();
+   document.write(new TextDecoder().decode(html));
+   document.close();
+ }
+ openCard().catch(() => {document.querySelector("#status").textContent = "Tap your NFC sticker again to open your full card link.";});
+ </script></html>
